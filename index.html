@@ -232,6 +232,9 @@ body.mfest .top,body.mfest footer{display:none}
 /* 추가 스타일 (실제 데이터 버전) */
 .meta .vn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mmap #kmap{position:absolute;inset:0}
+/* 카카오맵 안쪽 요소의 z-index 가 목록 창·제목줄을 덮지 않게 지도를 한 층으로 가둠 */
+.mv .mmap{z-index:0;isolation:isolate}
+.mv .mtop,.mv .mleg,.mv .sheet{z-index:2}
 .kpin{transform:translateY(-6px);cursor:pointer;display:flex;flex-direction:column;align-items:center;font-family:inherit}
 .kpin b{display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:12px;background:var(--c);color:#fff;font-weight:900;font-size:1.05rem;border:3px solid #fff;box-shadow:0 4px 10px rgba(16,24,40,.35)}
 .kpin.on b{border-color:#101828;transform:scale(1.15)}
