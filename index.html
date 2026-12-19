@@ -425,7 +425,6 @@ function detail(z){const f=z.f,k=f.k,v=z.v,l=lvl(z);
   return `<div class="det l-${l}"><button class="dx" data-act="close" aria-label="닫기">${ic('x',18)}</button><h3>${esc(z.name)}</h3><p class="sub">행사장까지 도보 약 ${z.min}분 · ${z.m}m${z.cat?` · ${esc(z.cat)}`:''}${z.fee?` · ${esc(z.fee)}`:''}</p>
   <div class="drow"><span class="big">${v==null?'—':v}<small>${v==null?'':'면'}</small></span><p>${k==='on'?LV[l]:'장애인전용 '+z.sp+'면'}<small>${msg}</small></p></div>
   <div class="slots" role="img" aria-label="${v==null?'주차면 '+z.sp+'개':'전체 '+z.sp+'면 중 빈자리 '+v+'면'}">${slots}</div>
-  ${z.est?`<p class="sub" style="margin:-4px 0 10px"><span class="est">추정</span> 장애인전용 면수는 공공데이터에 없어 전체 면수의 3%로 계산했어요.</p>`:''}
   ${z.addr?`<p class="sub" style="margin:0 0 10px;display:flex;gap:4px;align-items:center">${ic('pin',14)}<span>${esc(z.addr)}</span></p>`:''}
   <div class="dbtns"><a class="btn" href="https://map.kakao.com/link/to/${encodeURIComponent(z.name)},${z.lat},${z.lon}" target="_blank" rel="noopener">${ic('nav',18)}카카오맵 길찾기</a></div>
   <ul class="rules"><li>${ic('info',16)}<span>장애인 사용자 자동차 표지를 붙이고, 보행이 어려운 장애인이 타고 있을 때만 이용할 수 있어요.</span></li></ul></div>`}
@@ -448,7 +447,7 @@ function vFestM(f){const k=f.k,zs0=lotsOf(f);
     ${note}${sel?detail(sel):''}
     <div class="lph"><h2>주차장 ${zs0.length}곳</h2><div class="seg sm" role="group" aria-label="정렬">${[['near','가까운 순'],['free','빈자리순']].map(([v,t])=>`<button data-sort="${v}" aria-pressed="${S.sort===v}">${t}</button>`).join('')}</div></div>
     ${zs0.length?'':`<p class="empty">반경 ${RADIUS}m 안에 장애인전용 주차구역이 있는 주차장이 없어요.</p>`}
-    <ul class="ll">${zs.map(o=>`<li><button class="lot l-${o.l}" data-lot="${o.z.id}" aria-pressed="${S.sel===o.z.id}"><span class="lp">${o.z.v==null?`<b>${k==='on'?'?':o.z.sp}</b><small>${k==='on'?'정보 없음':'전체 면'}</small>`:`<b>${o.z.v}</b><small>빈자리</small>`}</span><div><strong>${esc(o.z.name)}</strong><span class="sub"><span>도보 ${o.z.min}분 · ${o.z.m}m</span><span>전체 ${o.z.sp}면${o.z.est?' (추정)':''}</span></span></div>${k==='on'?`<span class="tag">${LV[o.l]}</span>`:ic('arrow',16)}</button></li>`).join('')}</ul>
+    <ul class="ll">${zs.map(o=>`<li><button class="lot l-${o.l}" data-lot="${o.z.id}" aria-pressed="${S.sel===o.z.id}"><span class="lp">${o.z.v==null?`<b>${k==='on'?'?':o.z.sp}</b><small>${k==='on'?'정보 없음':'전체 면'}</small>`:`<b>${o.z.v}</b><small>빈자리</small>`}</span><div><strong>${esc(o.z.name)}</strong><span class="sub"><span>도보 ${o.z.min}분 · ${o.z.m}m</span><span>전체 ${o.z.sp}면</span></span></div>${k==='on'?`<span class="tag">${LV[o.l]}</span>`:ic('arrow',16)}</button></li>`).join('')}</ul>
     <p class="mfoot"><span class="demo">안내</span> 주차장 위치는 공공데이터, 빈자리 수는 시연용 예시 데이터예요.</p>
    </div></section></div>`}
 
