@@ -50,7 +50,7 @@ python -m http.server 5500
 백엔드 서버에 이 파일을 두고 FastAPI 에서
 ```python
 from fastapi.staticfiles import StaticFiles
-app.mount("/public", StaticFiles(directory="public-web", html=True), name="public")
+app.mount("/public", StaticFiles(directory="mobile-frontend", html=True), name="public")
 ```
 → `http://1.201.107.224:8000/public/` 로 열면 같은 서버라 CORS 가 필요 없고, 휴대폰에서도 바로 열 수 있습니다.
 
