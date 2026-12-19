@@ -245,17 +245,58 @@ body.mfest .top,body.mfest footer{display:none}
 .err b{display:flex;gap:6px;align-items:center}
 .est{font-size:.72rem;font-weight:800;color:#8A4B00;background:#FFF1DC;border-radius:6px;padding:1px 6px}
 .loading{padding:40px 0;text-align:center;color:var(--mut);font-weight:700}
+
+/* ===== 공공기관 스타일 (KRDS 느낌: 평평한 배경, 얇은 테두리, 작은 모서리, 합니다체) ===== */
+:root{--sh:0 0 0 1px #DCE0E8;--bg:#F4F5F8}
+body,.app{background:#F4F5F8!important}
+.top{background:#fff;border-bottom:2px solid #1D2088;backdrop-filter:none;-webkit-backdrop-filter:none}
+.brand{font-size:1rem;letter-spacing:-.02em}
+.brand small{display:block!important;font-size:.72rem;color:#566074;font-weight:600}
+.tbtn{border-radius:6px;box-shadow:0 0 0 1px #C9CED8}
+.art{border-radius:10px;box-shadow:none;background:#1D2088}
+.kick{border-radius:4px;box-shadow:none;background:#ECEDF8;color:#1D2088}
+.kick i{border-radius:3px;background:#1D2088}
+.hero h1{font-weight:800;font-size:1.7rem;line-height:1.3}
+.hero h1 em{color:#1D2088}
+.how li{border-radius:6px;box-shadow:0 0 0 1px #DCE0E8}
+.how b{border-radius:4px;background:#1D2088;color:#fff}
+.seg{border-radius:8px;box-shadow:0 0 0 1px #DCE0E8}
+.seg button{border-radius:6px}
+.seg button[aria-pressed=true]{background:#1D2088}
+.fc{border-radius:10px;box-shadow:0 0 0 1px #DCE0E8}
+.fc:hover{transform:none;box-shadow:0 0 0 2px #1D2088}
+.fc::before{height:4px}
+.fbox{border-radius:8px}
+.st{border-radius:4px}
+.chip,.lpanel,.det,.notice,.err,.mp{border-radius:10px}
+.lp{border-radius:8px}
+.lot{border-radius:8px}
+.lot[aria-pressed=true]{background:#ECEDF8;box-shadow:inset 0 0 0 2px #1D2088}
+.btn{border-radius:6px;background:#1D2088;box-shadow:none}
+.btn.ghost{background:#EEF1F6}
+.dx,.mbtn{border-radius:6px}
+.mtop{border-radius:10px;background:#fff;box-shadow:0 0 0 1px #DCE0E8,0 6px 16px -8px rgba(16,24,40,.35)}
+.mleg i{border-radius:4px;background:#fff;box-shadow:0 0 0 1px #DCE0E8}
+.sheet{border-radius:14px 14px 0 0;box-shadow:0 -1px 0 #DCE0E8,0 -10px 30px -14px rgba(16,24,40,.35)}
+.slot{border-radius:4px}
+.rules{border-radius:6px;background:#F4F5F8;color:#3B4352;border:1px solid #DCE0E8}
+.notice{background:#FFF8E6;border-color:#F3DA8A}
+.demo{border-radius:4px}
+footer{background:#fff;border-top:1px solid #DCE0E8}
+.gov{display:flex;flex-direction:column;gap:4px;width:100%;font-size:.8rem;color:#566074}
+.gov b{color:#101828;font-size:.88rem}
+.toast{border-radius:6px}
 </style>
 </head>
 <body>
 <div class="stage"><div class="phone" id="phone"><div class="app" id="app">
 <header class="top">
-  <a class="brand" href="#home"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#101828"/><rect x="8" y="19" width="6.5" height="13" rx="3.2" fill="#F39800"/><rect x="16.8" y="8" width="6.5" height="24" rx="3.2" fill="#3A3FB0"/><rect x="25.5" y="14" width="6.5" height="18" rx="3.2" fill="#18B27D"/></svg><span>축제 주차 안내<small>장애인전용 주차구역 빈자리</small></span></a>
+  <a class="brand" href="#home"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#101828"/><rect x="8" y="19" width="6.5" height="13" rx="3.2" fill="#F39800"/><rect x="16.8" y="8" width="6.5" height="24" rx="3.2" fill="#3A3FB0"/><rect x="25.5" y="14" width="6.5" height="18" rx="3.2" fill="#18B27D"/></svg><span>광주 축제 장애인주차 안내<small>장애인전용 주차구역 빈자리 안내 서비스</small></span></a>
   <span class="sp"></span>
   <button class="tbtn" id="bigBtn" aria-pressed="false"><span aria-hidden="true" style="font-size:1.1rem">가</span><span class="t">글자 크게</span></button>
 </header>
 <main id="view"></main>
-<footer><div class="wrap"><span class="demo">안내</span><span>축제·주차장 정보는 광주 5개 구 공공데이터, 빈자리 수는 시연용 예시 데이터예요.</span><span class="sp"></span><label>기준 시각 <select id="atSel"></select></label></div></footer>
+<footer><div class="wrap"><div class="gov"><b>광주 축제 장애인주차 안내</b><span>축제·주차장 정보: 광주 5개 자치구 공공데이터 · 빈자리 수: 시연용 예시 데이터</span><span>이 페이지는 광주광역시 납품을 가정한 시연용 화면입니다. (BigBrain 팀)</span></div><label>기준 시각 <select id="atSel"></select></label></div></footer>
 </div><div class="toast" id="toast" role="status" aria-live="polite"></div></div>
 <aside class="about"><span class="demo">모바일 버전</span><h2>축제 장애인주차 빈자리</h2><p>휴대폰으로 이 링크를 열면 화면 전체로 보여요. 컴퓨터에서는 휴대폰 크기 화면으로 미리 볼 수 있어요.</p><ul><li>축제를 누르면 지도가 열려요</li><li>아래 목록 창의 손잡이를 누르면 펼치고 접을 수 있어요</li><li>지도 핀이나 목록에서 주차장을 고르면 빈 칸과 길찾기가 나와요</li></ul></aside></div>
 
@@ -399,43 +440,43 @@ function heroArt(){const pins=[[150,170,'ok','4'],[300,120,'few','1'],[380,250,'
   <circle cx="270" cy="220" r="120" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".35" stroke-dasharray="8 7" stroke-width="2"/>
   <g transform="translate(270 220)"><circle r="30" fill="#F39800" stroke="#fff" stroke-width="5"/><path d="M-8 13V-13h16l-4 6 4 6H-8" fill="#fff"/></g>
   ${pins.map(([x,y,l,n])=>`<g transform="translate(${x} ${y})"><ellipse cy="6" rx="16" ry="6" fill="#000" opacity=".2"/><path d="M0 2 L-13 -20 A32 32 0 1 1 13 -20 Z" transform="translate(0 -4)" fill="${LC[l]}" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><text y="-43" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">${n}</text></g>`).join('')}</svg>`}
-function errBox(){return `<div class="err"><b>${ic('info',18)} 주차 정보를 불러오지 못했어요</b><span>잠시 뒤 다시 시도해 주세요.</span><small style="color:#7A1C14;opacity:.75">${esc(S.err)}</small><button class="btn" data-act="retry">${ic('ref',18)}다시 불러오기</button></div>`}
+function errBox(){return `<div class="err"><b>${ic('info',18)} 주차 정보를 불러오지 못했습니다</b><span>잠시 후 다시 시도해 주십시오.</span><small style="color:#7A1C14;opacity:.75">${esc(S.err)}</small><button class="btn" data-act="retry">${ic('ref',18)}다시 불러오기</button></div>`}
 function vHome(){
   const ord={on:0,up:1,end:2},list=S.fest.slice().sort((a,b)=>ord[a.k]-ord[b.k]||(a.k==='end'?b.e-a.e:a.s-b.s));
   const cnt=k=>S.fest.filter(f=>f.k===k).length,show=list.filter(f=>S.tab==='all'||f.k===S.tab);
   const body=!S.loaded?(S.err?errBox():`<p class="loading">축제 정보를 불러오는 중…</p>`):
-    `<div class="fgrid">${show.map(card).join('')||`<p class="empty">${S.tab==='on'?'지금 진행 중인 축제가 없어요.':'해당하는 축제가 없어요.'}</p>`}</div>`;
-  return `<div class="wrap anim"><section class="hero"><div><p class="kick"><i>P</i>광주광역시 축제 · 장애인전용 주차구역</p><h1>축제장 가기 전에<br><em>빈자리</em>부터 확인하세요</h1><p class="lead">축제를 고르면 행사장 반경 ${RADIUS}m 안 장애인전용 주차구역에 지금 몇 자리가 비어 있는지 지도로 보여드려요.</p><ol class="how"><li><b>1</b>축제 고르기</li><li><b>2</b>지도에서 빈자리 확인</li><li><b>3</b>길찾기로 바로 출발</li></ol></div><div class="art">${heroArt()}</div></section>
+    `<div class="fgrid">${show.map(card).join('')||`<p class="empty">${S.tab==='on'?'현재 진행 중인 축제가 없습니다.':'해당하는 축제가 없습니다.'}</p>`}</div>`;
+  return `<div class="wrap anim"><section class="hero"><div><p class="kick"><i>P</i>광주광역시 축제 · 장애인전용 주차구역</p><h1>축제장 <em>장애인전용 주차구역</em><br>빈자리 안내</h1><p class="lead">축제 행사장 반경 ${RADIUS}m 이내 장애인전용 주차구역의 이용 현황을 지도로 안내합니다.</p><ol class="how"><li><b>1</b>축제 선택</li><li><b>2</b>빈자리 확인</li><li><b>3</b>길찾기</li></ol></div><div class="art">${heroArt()}</div></section>
   ${S.loaded&&S.err?errBox():''}
-  <div class="bar"><h2>어떤 축제에 가시나요?</h2><div class="seg" role="group" aria-label="축제 상태로 보기">${[['all','전체',S.fest.length],['on','진행 중',cnt('on')],['up','예정',cnt('up')],['end','지난 축제',cnt('end')]].map(([k,t,n])=>`<button data-tab="${k}" aria-pressed="${S.tab===k}">${t}<span>${n}</span></button>`).join('')}</div></div>
+  <div class="bar"><h2>축제 선택</h2><div class="seg" role="group" aria-label="축제 상태로 보기">${[['all','전체',S.fest.length],['on','진행 중',cnt('on')],['up','예정',cnt('up')],['end','지난 축제',cnt('end')]].map(([k,t,n])=>`<button data-tab="${k}" aria-pressed="${S.tab===k}">${t}<span>${n}</span></button>`).join('')}</div></div>
   ${body}</div>`}
 function card(f){const k=f.k,today=S.at?pd(S.at):new Date(new Date().toDateString());let box;
   if(k==='on'){const zs=lotsOf(f);
     if(zs&&f.has_data){const sm=sumF(zs);box=`<span class="big">${sm.known?sm.fr:'?'}<small>${sm.known?'면':''}</small></span><p>${sm.known?'지금 빈자리':'빈자리 정보 없음'}<small>장애인전용 ${sm.sp}면 · 주차장 ${zs.length}곳</small></p><span class="lots" aria-hidden="true">${zs.slice(0,12).map(z=>`<i class="l-${lvl(z)}"></i>`).join('')}</span>`}
-    else box=`<span class="big">?</span><p>빈자리 정보 없음<small>주차장 위치는 지도에서 볼 수 있어요</small></p>`}
-  else if(k==='up')box=`<span class="big">D-${Math.max(1,diff(today,f.s))}</span><p>축제가 시작되면<br>빈자리가 표시돼요<small>1km 안 장애인전용 ${f.disabled_spaces_1km}면</small></p>`;
-  else box=`<span class="big">종료</span><p>지난 축제예요<small>주차장 위치는 지도에서 볼 수 있어요</small></p>`;
+    else box=`<span class="big">?</span><p>빈자리 정보 없음<small>주차장 위치는 지도에서 확인할 수 있습니다</small></p>`}
+  else if(k==='up')box=`<span class="big">D-${Math.max(1,diff(today,f.s))}</span><p>축제가 시작되면<br>빈자리 정보가 제공됩니다<small>1km 안 장애인전용 ${f.disabled_spaces_1km}면</small></p>`;
+  else box=`<span class="big">종료</span><p>종료된 축제입니다<small>주차장 위치는 지도에서 확인할 수 있습니다</small></p>`;
   const dn=k==='on'?` · ${diff(f.s,today)+1}일째`:'';
   return `<a class="fc ${k}" href="#fest-${f.id}"><div class="fct"><span class="st ${k}"><span class="dot"></span>${SL[k]}${dn}</span><span class="dist">${esc(f.district)}</span></div><h3>${esc(f.name)}</h3><p class="meta">${ic('cal',16)}${mdw(f.s)} ~ ${mdw(f.e)}</p><p class="meta">${ic('pin',16)}<span class="vn">${esc(f.venue)}</span></p><div class="fbox">${box}</div><span class="go">${k==='on'?'빈자리 지도 보기':'주차장 지도 보기'} ${ic('arrow',18)}</span></a>`}
 
 /* ===== 축제 화면 ===== */
 function detail(z){const f=z.f,k=f.k,v=z.v,l=lvl(z);
   const slots=Array.from({length:Math.min(z.sp,40)},(_,i)=>v==null?`<span class="slot n" aria-hidden="true">${i+1}</span>`:i<v?`<span class="slot e" aria-hidden="true">빈</span>`:`<span class="slot f" aria-hidden="true">${i+1}</span>`).join('');
-  const msg=k!=='on'?'축제 기간에만 빈자리가 표시돼요':v==null?'지금은 이 주차장의 빈자리 정보가 없어요':v===0?'지금은 빈자리가 없어요. 가까운 다른 주차장을 확인해 보세요':`장애인전용 ${z.sp}면 중 ${v}면이 비어 있어요`;
+  const msg=k!=='on'?'빈자리 정보는 축제 기간에만 제공됩니다':v==null?'현재 이 주차장의 빈자리 정보가 없습니다':v===0?'현재 빈자리가 없습니다. 가까운 다른 주차장을 확인해 주십시오':`장애인전용 ${z.sp}면 중 ${v}면이 비어 있습니다`;
   return `<div class="det l-${l}"><button class="dx" data-act="close" aria-label="닫기">${ic('x',18)}</button><h3>${esc(z.name)}</h3><p class="sub">행사장까지 도보 약 ${z.min}분 · ${z.m}m${z.cat?` · ${esc(z.cat)}`:''}${z.fee?` · ${esc(z.fee)}`:''}</p>
   <div class="drow"><span class="big">${v==null?'—':v}<small>${v==null?'':'면'}</small></span><p>${k==='on'?LV[l]:'장애인전용 '+z.sp+'면'}<small>${msg}</small></p></div>
   <div class="slots" role="img" aria-label="${v==null?'주차면 '+z.sp+'개':'전체 '+z.sp+'면 중 빈자리 '+v+'면'}">${slots}</div>
   ${z.addr?`<p class="sub" style="margin:0 0 10px;display:flex;gap:4px;align-items:center">${ic('pin',14)}<span>${esc(z.addr)}</span></p>`:''}
   <div class="dbtns"><a class="btn" href="https://map.kakao.com/link/to/${encodeURIComponent(z.name)},${z.lat},${z.lon}" target="_blank" rel="noopener">${ic('nav',18)}카카오맵 길찾기</a></div>
-  <ul class="rules"><li>${ic('info',16)}<span>장애인 사용자 자동차 표지를 붙이고, 보행이 어려운 장애인이 타고 있을 때만 이용할 수 있어요.</span></li></ul></div>`}
+  <ul class="rules"><li>${ic('info',16)}<span>장애인전용 주차구역은 장애인사용자자동차표지를 부착하고 보행이 어려운 장애인이 탑승한 경우에만 이용할 수 있습니다. (장애인·노인·임산부 등의 편의증진 보장에 관한 법률)</span></li></ul></div>`}
 const appW=()=>$('#phone').clientWidth,appH=()=>$('#phone').clientHeight;
 function vFestM(f){const k=f.k,zs0=lotsOf(f);
   if(!zs0)return `<div class="mv"><div class="mmap"></div><div class="mtop"><a class="mbtn" href="#home" aria-label="축제 목록으로">${ic('back',22)}</a><div class="mtt"><b>${esc(f.short_name||f.name)}</b><span>불러오는 중…</span></div></div><section class="sheet peek"><div class="sbody">${S.err?errBox():'<p class="loading">주차장 정보를 불러오는 중…</p>'}</div></section></div>`;
   const zs=zs0.map(z=>({z,l:lvl(z)})),sm=sumF(zs0);
   zs.sort(S.sort==='near'?(a,b)=>a.z.m-b.z.m:(a,b)=>(b.z.v??-1)-(a.z.v??-1)||a.z.m-b.z.m);
   const best=zs.filter(o=>o.z.v>0).sort((a,b)=>a.z.m-b.z.m)[0],sel=zs0.find(z=>z.id===S.sel);
-  const note=k==='up'?`<div class="notice">${ic('info',18)}<span><b>${mdw(f.s)}부터</b> 빈자리가 표시돼요.</span></div>`:k==='end'?`<div class="notice">${ic('info',18)}<span>지난 축제예요. 빈자리는 축제 기간에만 보여요.</span></div>`:
-    sm.known===0&&zs0.length?`<div class="notice">${ic('info',18)}<span>지금은 빈자리 정보가 들어오지 않았어요. 주차장 위치만 볼 수 있어요.</span></div>`:'';
+  const note=k==='up'?`<div class="notice">${ic('info',18)}<span><b>${mdw(f.s)}부터</b> 빈자리 정보가 제공됩니다.</span></div>`:k==='end'?`<div class="notice">${ic('info',18)}<span>종료된 축제입니다. 빈자리 정보는 축제 기간에만 제공됩니다.</span></div>`:
+    sm.known===0&&zs0.length?`<div class="notice">${ic('info',18)}<span>현재 빈자리 정보가 수신되지 않았습니다. 주차장 위치만 확인할 수 있습니다.</span></div>`:'';
   const legend=`<div class="mleg"><i class="l-ok">여유</i><i class="l-few">조금</i><i class="l-full">만차</i><i class="l-na">정보 없음</i></div>`;
   return `<div class="mv"><div class="mmap">${KM.state==='ready'?'':mapSvg(f,zs0)}</div>
   <div class="mtop"><a class="mbtn" href="#home" aria-label="축제 목록으로">${ic('back',22)}</a><div class="mtt"><b>${esc(f.short_name||f.name)}</b><span>${k==='on'?`<i class="live"></i>${timeLabel(f)}`:`${SL[k]} · ${mdw(f.s)}~`}</span></div>${k==='on'?`<button class="mbtn" data-act="refresh" aria-label="새로고침">${ic('ref',20)}</button>`:''}</div>
@@ -446,9 +487,9 @@ function vFestM(f){const k=f.k,zs0=lotsOf(f);
     <div class="mpills"><div class="mp" style="--c:${k==='on'?'#161A6E':'#8A93A3'}"><span>${k==='on'?'지금 빈자리':'장애인전용'}</span><b>${k==='on'?sm.fr:sm.sp}<small>${k==='on'?'/'+sm.sp+'면':'면'}</small></b></div><div class="mp" style="--c:#C26A00"><span>반경 ${RADIUS}m 주차장</span><b>${zs0.length}<small>곳</small></b></div>${best?`<button class="mp near" data-lot="${best.z.id}" style="--c:#0E9F6E"><span>가장 가까운 빈자리</span><b>${ic('walk',16)}${best.z.min}<small>분</small></b></button>`:''}</div>
     ${note}${sel?detail(sel):''}
     <div class="lph"><h2>주차장 ${zs0.length}곳</h2><div class="seg sm" role="group" aria-label="정렬">${[['near','가까운 순'],['free','빈자리순']].map(([v,t])=>`<button data-sort="${v}" aria-pressed="${S.sort===v}">${t}</button>`).join('')}</div></div>
-    ${zs0.length?'':`<p class="empty">반경 ${RADIUS}m 안에 장애인전용 주차구역이 있는 주차장이 없어요.</p>`}
+    ${zs0.length?'':`<p class="empty">반경 ${RADIUS}m 안에 장애인전용 주차구역이 있는 주차장이 없습니다.</p>`}
     <ul class="ll">${zs.map(o=>`<li><button class="lot l-${o.l}" data-lot="${o.z.id}" aria-pressed="${S.sel===o.z.id}"><span class="lp">${o.z.v==null?`<b>${k==='on'?'?':o.z.sp}</b><small>${k==='on'?'정보 없음':'전체 면'}</small>`:`<b>${o.z.v}</b><small>빈자리</small>`}</span><div><strong>${esc(o.z.name)}</strong><span class="sub"><span>도보 ${o.z.min}분 · ${o.z.m}m</span><span>전체 ${o.z.sp}면</span></span></div>${k==='on'?`<span class="tag">${LV[o.l]}</span>`:ic('arrow',16)}</button></li>`).join('')}</ul>
-    <p class="mfoot"><span class="demo">안내</span> 주차장 위치는 공공데이터, 빈자리 수는 시연용 예시 데이터예요.</p>
+    <p class="mfoot"><span class="demo">안내</span> 주차장 위치는 공공데이터, 빈자리 수는 시연용 예시 데이터입니다.</p>
    </div></section></div>`}
 
 /* ===== 라우팅·렌더 ===== */
@@ -491,7 +532,7 @@ document.addEventListener('click',async e=>{const t=e.target,b=t.closest('[data-
   else if(d.act==='sheet'){if(swiped){swiped=false;return}S.sheet=S.sheet==='full'?'peek':'full';render(true)}
   else if(d.act==='retry'){S.err=null;render(true);await (S.loaded?refresh():boot())}
   else if(d.act==='refresh'){if(S.at){S.at=plus1m(S.at);syncSel()}
-    const i=$('[data-act=refresh] .ic');i&&i.classList.add('spin');await refresh();const f=route();if(!S.err)toast(`${f?timeLabel(f):'지금'}으로 새로 불러왔어요`)}});
+    const i=$('[data-act=refresh] .ic');i&&i.classList.add('spin');await refresh();const f=route();if(!S.err)toast(`${f?timeLabel(f):'지금'}으로 새로 고쳤습니다`)}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-lot]:not(button)')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}if(e.key==='Escape'&&S.sel){S.sel=null;render(true)}});
 
 /* 글자 크게 */
@@ -506,7 +547,7 @@ function syncSel(){const has=CFG.PRESETS.some(([v])=>v===S.at);
 syncSel();
 ds.addEventListener('change',async()=>{S.at=ds.value;S.maps={};S.sel=null;
   const u=new URL(location.href);S.at?u.searchParams.set('at',S.at):u.searchParams.delete('at');history.replaceState(null,'',u);
-  S.loaded=false;render(true);await boot();toast(S.at?`${ds.selectedOptions[0].text.split(' · ')[0]} 기준으로 바꿨어요`:'지금 시각으로 바꿨어요')});
+  S.loaded=false;render(true);await boot();toast(S.at?`${ds.selectedOptions[0].text.split(' · ')[0]} 기준으로 변경했습니다`:'현재 시각으로 변경했습니다')});
 
 boot();
 }
