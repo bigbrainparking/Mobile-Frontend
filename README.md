@@ -30,10 +30,10 @@
 
 ## 열어 보기
 
-### 서버에서 (추천, 발표·휴대폰용)
-Backend PR #10 이 머지·배포되면 **`http://1.201.107.224:8000/public/`** 로 열립니다.
-같은 서버라 CORS 설정이 필요 없고, API 주소도 자동으로 같은 서버를 씁니다. 서버 반영 방법은 Backend 레포 `docs/PUBLIC.md`.
-페이지를 고친 뒤에는 서버에서 `cd /opt/mobile-frontend && sudo git pull` 만 하면 됩니다.
+### 서버에서 (누구나, 추천)
+**`http://1.201.107.224/`** — nginx 가 80번에서 대민 페이지와 대민 API 만 열어 줍니다. 설치 방법: [deploy/NGINX.md](deploy/NGINX.md)
+페이지를 고친 뒤에는 서버에서 `cd /opt/mobile-frontend && git pull` 만 하면 됩니다.
+(백엔드 8000번의 `/public/` 으로도 열리지만, 8000번은 등록된 IP 에서만 열립니다.)
 
 ### 내 PC 에서 (개발용)
 이 폴더에서 `python -m http.server 5500` → `http://localhost:5500`.
