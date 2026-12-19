@@ -298,10 +298,10 @@ header.top{box-shadow:inset 0 3px 0 var(--red)}
 .art svg{z-index:1}
 .fc::before{display:none}
 /* 첫 화면 배너: 그림 위에 제목 */
-.art{aspect-ratio:1.6!important}
+.art{aspect-ratio:1.35!important}
 .art .ban{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:18px 20px;background:linear-gradient(90deg,rgba(8,12,28,.82) 0%,rgba(8,12,28,.55) 45%,rgba(8,12,28,0) 72%);pointer-events:none}
-.art .kick{align-self:flex-start;font-size:.68rem!important;padding:4px 8px 4px 5px!important;background:rgba(255,255,255,.95)!important;margin:0 0 10px}
-.art h1{color:#fff;margin:0;font-size:1.42rem!important;line-height:1.28!important;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.art .kick{align-self:flex-start;font-size:.8rem!important;padding:4px 8px 4px 5px!important;background:rgba(255,255,255,.95)!important;margin:0 0 10px}
+.art h1{color:#fff;margin:0;font-size:1.65rem!important;line-height:1.28!important;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.45)}
 .art h1 em{color:#FFB08F!important}
 .hero .lead{margin-top:2px}
 </style>
@@ -458,14 +458,14 @@ function heroArt(){
   return `<svg viewBox="0 0 840 544" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${HERO_IMG}" width="840" height="544"/>
   <ellipse cx="718" cy="382" rx="150" ry="62" fill="${LC.ok}" fill-opacity=".18" stroke="#fff" stroke-width="3" stroke-dasharray="10 8"/>
   <g transform="translate(718 330)"><ellipse cy="8" rx="22" ry="8" fill="#000" opacity=".3"/><path d="M0 2 L-18 -28 A44 44 0 1 1 18 -28 Z" transform="translate(0 -4)" fill="${LC.ok}" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><text y="-58" text-anchor="middle" font-size="40" font-weight="900" fill="#fff">1</text>
-  <g transform="translate(0 -150)"><rect x="-74" y="-26" width="148" height="44" rx="8" fill="#fff"/><text y="5" text-anchor="middle" font-size="24" font-weight="800" fill="#101828">빈자리 1면</text></g></g></svg>`}
+  <g transform="translate(-40 134)"><rect x="-74" y="-26" width="148" height="44" rx="8" fill="#fff"/><text y="5" text-anchor="middle" font-size="24" font-weight="800" fill="#101828">빈자리 1면</text></g></g></svg>`}
 function errBox(){return `<div class="err"><b>${ic('info',18)} 주차 정보를 불러오지 못했습니다</b><span>잠시 후 다시 시도해 주십시오.</span><small style="color:#7A1C14;opacity:.75">${esc(S.err)}</small><button class="btn" data-act="retry">${ic('ref',18)}다시 불러오기</button></div>`}
 function vHome(){
   const ord={on:0,up:1,end:2},list=S.fest.slice().sort((a,b)=>ord[a.k]-ord[b.k]||(a.k==='end'?b.e-a.e:a.s-b.s));
   const cnt=k=>S.fest.filter(f=>f.k===k).length,show=list.filter(f=>S.tab==='all'||f.k===S.tab);
   const body=!S.loaded?(S.err?errBox():`<p class="loading">축제 정보를 불러오는 중…</p>`):
     `<div class="fgrid">${show.map(card).join('')||`<p class="empty">${S.tab==='on'?'현재 진행 중인 축제가 없습니다.':'해당하는 축제가 없습니다.'}</p>`}</div>`;
-  return `<div class="wrap anim"><section class="hero"><div><p class="lead">축제 행사장 반경 ${RADIUS}m 이내 장애인전용 주차구역의 이용 현황을 지도로 안내합니다.</p><ol class="how"><li><b>1</b>축제 선택</li><li><b>2</b>빈자리 확인</li><li><b>3</b>길찾기</li></ol></div><div class="art">${heroArt()}<div class="ban"><p class="kick"><i>P</i>광주광역시 축제 · 장애인전용 주차구역</p><h1>축제장<br><em>장애인전용 주차구역</em><br>빈자리 안내</h1></div></div></section>
+  return `<div class="wrap anim"><section class="hero"><div><ol class="how"><li><b>1</b>축제 선택</li><li><b>2</b>빈자리 확인</li><li><b>3</b>길찾기</li></ol></div><div class="art">${heroArt()}<div class="ban"><p class="kick"><i>P</i>광주광역시 축제 · 장애인전용 주차구역</p><h1>축제장<br><em>장애인전용 주차구역</em><br>빈자리 안내</h1></div></div></section>
   ${S.loaded&&S.err?errBox():''}
   <div class="bar"><h2>축제 선택</h2><div class="seg" role="group" aria-label="축제 상태로 보기">${[['all','전체',S.fest.length],['on','진행 중',cnt('on')],['up','예정',cnt('up')],['end','지난 축제',cnt('end')]].map(([k,t,n])=>`<button data-tab="${k}" aria-pressed="${S.tab===k}">${t}<span>${n}</span></button>`).join('')}</div></div>
   ${body}</div>`}
