@@ -30,29 +30,14 @@
 
 ## 열어 보기
 
-브라우저 보안 때문에 **백엔드에서 이 페이지를 허용(CORS)** 해 줘야 데이터가 보입니다. 아래 둘 중 하나가 필요합니다.
+### 서버에서 (추천, 발표·휴대폰용)
+Backend PR #10 이 머지·배포되면 **`http://1.201.107.224:8000/public/`** 로 열립니다.
+같은 서버라 CORS 설정이 필요 없고, API 주소도 자동으로 같은 서버를 씁니다. 서버 반영 방법은 Backend 레포 `docs/PUBLIC.md`.
+페이지를 고친 뒤에는 서버에서 `cd /opt/mobile-frontend && sudo git pull` 만 하면 됩니다.
 
-### 방법 A. 백엔드에 CORS 몇 줄 추가 (추천, 백엔드 담당)
-`main.py` 에서 `app = FastAPI(...)` 바로 아래:
-```python
-from fastapi.middleware.cors import CORSMiddleware
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"], allow_headers=["*"])
-```
-GET 만 허용하므로 로그인/위반 처리 같은 쓰기 API 에는 영향이 없습니다 (관리자 API 는 원래대로 토큰이 있어야 함).
-
-그다음 내 PC 에서 (PowerShell 또는 터미널, 이 폴더에서):
-```bash
-python -m http.server 5500
-```
-→ 브라우저에서 `http://localhost:5500` 열기. (파일을 더블클릭해서 열어도 되지만, 카카오맵은 `http://` 주소에서만 뜹니다.)
-
-### 방법 B. 백엔드가 이 페이지를 직접 띄우기
-백엔드 서버에 이 파일을 두고 FastAPI 에서
-```python
-from fastapi.staticfiles import StaticFiles
-app.mount("/public", StaticFiles(directory="mobile-frontend", html=True), name="public")
-```
-→ `http://1.201.107.224:8000/public/` 로 열면 같은 서버라 CORS 가 필요 없고, 휴대폰에서도 바로 열 수 있습니다.
+### 내 PC 에서 (개발용)
+이 폴더에서 `python -m http.server 5500` → `http://localhost:5500`.
+이때는 페이지 주소(localhost)와 API 주소(서버)가 달라서 **백엔드에 CORS(GET 허용)가 켜져 있어야** 데이터가 보입니다.
 
 ### 주의
 - 가비아 서버 8000번은 지금 **허용한 IP 에서만** 열립니다. 내 집·발표장에서 보려면 보안그룹에 그 IP 를 추가해야 합니다.
